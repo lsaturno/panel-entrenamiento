@@ -53,7 +53,7 @@ Corre `traer.py` y abre `mi-panel.html`. Conserva la carrera y las molestias. Di
 ## Lo que puede pedir después
 - **Anotar una molestia:** agrega una fila en `datos/molestias.csv`, con encabezado `fecha,zona,intensidad,nota` e intensidad de 0 a 10. Usa siempre el mismo nombre para la misma zona ("Rodilla der.", "Pantorrilla izq."). Después rehaz el panel sin bajar nada: `armar.py datos mi-panel.html`.
 - **Encender los músculos:** en la actividad Fuerza del reloj, presiona el botón de vuelta (Lap) al terminar cada serie y otra vez al empezar la siguiente. Sin eso Garmin no sabe qué series hizo y el cuerpo sale apagado.
-- **Cambiar el título o los colores:** el título es `lema` en `perfil.json`; los colores están al principio de `plantilla.html`, en `:root` para el modo oscuro y en `:root[data-tema=claro]` para el claro. Rehaz el panel después.
+- **Cambiar el título o los colores:** el título es `lema` en `perfil.json`; los colores están al principio de `plantilla.html`, en `:root`. Rehaz el panel después.
 - **Verlo en el teléfono:** que se mande `mi-panel.html` a sí mismo por un medio privado. Es un solo archivo y no necesita internet.
 - **Entender un número:** `README.md`, sección "Cómo decide".
 - **Quitar el acceso:** que borre la llave en la misma página de Garmin.

@@ -6,9 +6,7 @@
 <title>Mi panel de entrenamiento 2027</title>
 <style>
 @font-face{font-family:"Barlow Condensed";font-weight:600;font-display:block;src:url(data:font/woff2;base64,/*LETRA*/) format("woff2")}
-:root{color-scheme:dark;--fondo:#110F0D;--hoja:#1B1815;--linea:#332D27;--tinta:#F5F1EA;--suave:#B5ADA2;--rango:#463C32;--acento:#FF5A12;--correr:#FF4F00;--bici:#4A8BE8;--nadar:#17998A;--otro:#8F877D;--neutra:#D8CFC4;
---bien:#F5F1EA;--ojo:#FFC247;--mal:#FF8A85;--ojoF:#3A2D12;--c1:#54240C;--c2:#A83A08;--c3:#FF4F00;--c4:#FFC4A3;--vacio:#2A2520;--cielo1:#110F0D;--cielo2:#2C160A;--halo:255,79,0;--cima1:#4D1E0B;--cima2:#9A3208}
-:root[data-tema=claro]{color-scheme:light;--fondo:#F5F1EA;--hoja:#FFFDF9;--linea:#E3DCD1;--tinta:#211C17;--suave:#6A6259;--rango:#E4DDD2;--acento:#D44200;--correr:#FF4F00;--bici:#2A78D6;--nadar:#0E9384;--otro:#8A8278;--neutra:#5C534A;
+:root{color-scheme:light;--fondo:#F5F1EA;--hoja:#FFFDF9;--linea:#E3DCD1;--tinta:#211C17;--suave:#6A6259;--rango:#E4DDD2;--acento:#D44200;--correr:#FF4F00;--bici:#2A78D6;--nadar:#0E9384;--otro:#8A8278;--neutra:#5C534A;
 --bien:#211C17;--ojo:#8F5B00;--mal:#C0282D;--ojoF:#FBEBC6;--c1:#FBD9C6;--c2:#FF9A68;--c3:#FF4F00;--c4:#8F2B00;--vacio:#EDE7DD;--cielo1:#F5F1EA;--cielo2:#FFD9C2;--halo:255,79,0;--cima1:#FFC3A1;--cima2:#FF8A50}
 *{box-sizing:border-box;margin:0}
 body{position:relative;background:var(--fondo);color:var(--tinta);font:100%/1.5 system-ui,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%}
@@ -152,7 +150,7 @@ header::before{content:"";position:absolute;z-index:-1;top:0;bottom:-26px;left:5
 <body>
 <canvas id="cielo" aria-hidden="true"></canvas>
 <div class="caja">
-<header><div class="lema" id="lema"></div><nav id="nav" aria-label="Pantallas"></nav><button id="tema" type="button">Oscuro</button></header>
+<header><div class="lema" id="lema"></div><nav id="nav" aria-label="Pantallas"></nav></header>
 <main id="main"></main>
 <footer id="pie"></footer>
 </div>
@@ -346,9 +344,7 @@ addEventListener('pointermove',muestra);addEventListener('pointerdown',muestra);
 addEventListener('hashchange',ver);let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{$('#main').classList.add('quieto');dibuja();iguala(true);mide()},120)});addEventListener('scroll',gira,{passive:true});document.addEventListener('visibilitychange',gira);const sombra=()=>document.body.classList.toggle('baja',scrollY>12);addEventListener('scroll',sombra,{passive:true});addEventListener('beforeprint',()=>{$('#main').classList.add('quieto');$$('section').forEach(s=>s.hidden=false);dibuja()});addEventListener('afterprint',ver);
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if('mas' in b.dataset){cuantos+=20;$('#lista').innerHTML=lista()}if(b.dataset.r){rango=+b.dataset.r;$$('[data-r]').forEach(x=>x.setAttribute('aria-pressed',x==b));$('#main').classList.remove('quieto');dibuja()}});
 document.addEventListener('change',e=>{if(e.target.id=='dep'){dep=e.target.value;cuantos=10;$('#lista').innerHTML=lista()}});
-const guarda=v=>{try{if(v)localStorage.setItem('tema',v);return localStorage.getItem('tema')}catch(e){return v||null}},osc=()=>document.documentElement.dataset.tema!='claro';
-const pt=()=>$('#tema').textContent=osc()?'Claro':'Oscuro';if(guarda())document.documentElement.dataset.tema=guarda();pt();
-$('#tema').onclick=()=>{const f=()=>{document.documentElement.dataset.tema=guarda(osc()?'claro':'oscuro');pt();tinta();mide()};document.startViewTransition&&!document.hidden?document.startViewTransition(f):f()};tinta();
+tinta();
 ver();document.fonts&&document.fonts.ready.then(()=>{dibuja();iguala(true);mide()});
 </script>
 </body>
