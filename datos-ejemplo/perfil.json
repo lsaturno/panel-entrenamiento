@@ -1,0 +1,26 @@
+{
+  "ejemplo": true,
+  "actualizado": "2026-12-28",
+  "nombre": "Dani",
+  "objetivo": "Bajar de 3:45 en el maratón",
+  "lema": "A romperla en 2027",
+  "fuente": "Garmin",
+  "reloj": "Forerunner 965",
+  "sueno_meta_h": 8,
+  "metas": [
+    {
+      "nombre": "Maratón de ejemplo",
+      "fecha": "2027-05-16",
+      "km": 42.195,
+      "meta": "3:45:00",
+      "mejor": "3:58:10",
+      "principal": true
+    },
+    {
+      "nombre": "Media de ejemplo",
+      "fecha": "2027-03-07",
+      "km": 21.0975,
+      "meta": "1:46:00"
+    }
+  ]
+}
